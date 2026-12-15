@@ -280,7 +280,7 @@ class _AccountInvestigationScreenState extends ConsumerState<AccountInvestigatio
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Model Risk Indicators (Explainability)', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+          const Text('Risk Indicators', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
           const SizedBox(height: 8),
           if (items.isEmpty)
             const Text('No evidence items available.', style: TextStyle(color: AppColors.textSecondary, fontSize: 12.5))

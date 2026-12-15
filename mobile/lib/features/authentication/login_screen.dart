@@ -60,7 +60,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'MuleShield',
+                              'Smurfer',
                               style: TextStyle(
                                 fontSize: 22,
                                 fontWeight: FontWeight.w700,
@@ -69,7 +69,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               ),
                             ),
                             Text(
-                              'Financial Crime & Mule Network Ops',
+                              'Transaction Risk & Investigation',
                               style: TextStyle(fontSize: 12.5, color: AppColors.textSecondary),
                             ),
                           ],

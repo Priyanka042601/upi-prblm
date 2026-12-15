@@ -82,24 +82,52 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
 
     return Scaffold(
       appBar: AppBar(
+        toolbarHeight: 76,
+        titleSpacing: 16,
+        centerTitle: false,
         title: const Column(
+          mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Fraud Intelligence'),
             Text(
-              'UPI Network Monitoring · GraphSAGE Engine',
-              style: TextStyle(fontSize: 11.5, color: AppColors.textSecondary, fontWeight: FontWeight.w400),
+              'Smurfer',
+              style: TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.w700,
+                color: AppColors.textPrimary,
+                letterSpacing: -0.4,
+                height: 1.15,
+              ),
+            ),
+            SizedBox(height: 2),
+            Text(
+              'UPI Risk & Investigation',
+              style: TextStyle(
+                fontSize: 12.5,
+                fontWeight: FontWeight.w400,
+                color: AppColors.textMuted,
+              ),
             ),
           ],
         ),
         actions: [
-          IconButton(
-            tooltip: 'Refresh dashboard',
-            icon: const Icon(Icons.refresh),
-            onPressed: () {
-              ref.invalidate(dashboardSummaryProvider);
-              ref.invalidate(fraudTrendsProvider);
-            },
+          Padding(
+            padding: const EdgeInsets.only(right: 12),
+            child: Container(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: AppColors.surface,
+                border: Border.all(color: AppColors.border),
+              ),
+              child: IconButton(
+                tooltip: 'Refresh dashboard',
+                icon: const Icon(Icons.refresh, size: 20),
+                onPressed: () {
+                  ref.invalidate(dashboardSummaryProvider);
+                  ref.invalidate(fraudTrendsProvider);
+                },
+              ),
+            ),
           ),
         ],
       ),
@@ -231,7 +259,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
         crossAxisCount: 2,
         mainAxisSpacing: 10,
         crossAxisSpacing: 10,
-        childAspectRatio: 1.75,
+        childAspectRatio: 1.65,
       ),
       itemBuilder: (context, idx) {
         final (label, val, icon, accent) = items[idx];
@@ -286,18 +314,9 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text('Daily Transaction & Flagged Activity', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
-              Row(
-                children: [
-                  _LegendDot(color: AppColors.electricBlue, label: 'All Tx'),
-                  SizedBox(width: 10),
-                  _LegendDot(color: AppColors.riskHigh, label: 'Flagged'),
-                ],
-              ),
-            ],
+          const Text(
+            'Daily Transaction & Flagged Activity',
+            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 16),
           SizedBox(
@@ -521,9 +540,12 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                 onTap: () => context.push('/account/${a['account_id']}'),
                 title: Row(
                   children: [
-                    Text(
-                      a['account_id'] as String,
-                      style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13.5),
+                    Flexible(
+                      child: Text(
+                        a['account_id'] as String,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13.5),
+                      ),
                     ),
                     const SizedBox(width: 8),
                     RiskBadge(
@@ -582,23 +604,6 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
             }),
         ],
       ),
-    );
-  }
-}
-
-class _LegendDot extends StatelessWidget {
-  final Color color;
-  final String label;
-  const _LegendDot({required this.color, required this.label});
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Container(width: 8, height: 8, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
-        const SizedBox(width: 4),
-        Text(label, style: const TextStyle(fontSize: 11, color: AppColors.textSecondary)),
-      ],
     );
   }
 }

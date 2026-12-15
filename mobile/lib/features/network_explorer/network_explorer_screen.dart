@@ -537,8 +537,8 @@ class _TransactionGraphPainter extends CustomPainter {
         center,
         radius,
         Paint()
-          ..color = isSelected ? Colors.white : (isSusp ? Colors.white70 : AppColors.electricBlue)
-          ..strokeWidth = isSelected ? 2.2 : 1.3
+          ..color = isSelected ? AppColors.textPrimary : (isSusp ? Colors.white : AppColors.textPrimary)
+          ..strokeWidth = isSelected ? 2.4 : 1.3
           ..style = PaintingStyle.stroke,
       );
 

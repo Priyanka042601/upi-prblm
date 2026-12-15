@@ -15,9 +15,9 @@ class MuleShieldApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(appRouterProvider);
     return MaterialApp.router(
-      title: 'MuleShield AI',
+      title: 'Smurfer',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.darkBlueTheme,
+      theme: AppTheme.monochromeTheme,
       routerConfig: router,
     );
   }

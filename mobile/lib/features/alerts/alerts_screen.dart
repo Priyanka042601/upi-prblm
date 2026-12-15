@@ -203,9 +203,12 @@ class _AlertsScreenState extends ConsumerState<AlertsScreen> {
         children: [
           Row(
             children: [
-              Text(
-                alert['account_id'] as String,
-                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
+              Flexible(
+                child: Text(
+                  alert['account_id'] as String,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
+                ),
               ),
               const SizedBox(width: 8),
               RiskBadge(
@@ -245,7 +248,10 @@ class _AlertsScreenState extends ConsumerState<AlertsScreen> {
             ],
           ),
           const SizedBox(height: 10),
-          Row(
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               if (!isReviewed)
                 OutlinedButton.icon(
@@ -258,7 +264,6 @@ class _AlertsScreenState extends ConsumerState<AlertsScreen> {
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                   ),
                 ),
-              if (!isReviewed) const SizedBox(width: 8),
               OutlinedButton.icon(
                 onPressed: () => _showAssignSheet(alert),
                 icon: const Icon(Icons.person_add_alt, size: 15),
@@ -269,7 +274,6 @@ class _AlertsScreenState extends ConsumerState<AlertsScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                 ),
               ),
-              const Spacer(),
               TextButton(
                 onPressed: () => context.push('/account/${alert['account_id']}'),
                 child: const Text('Inspect →', style: TextStyle(fontSize: 12.5)),

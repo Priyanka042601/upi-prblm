@@ -113,11 +113,13 @@ class LiveSocketController {
 
   LiveSocketController(this._ref);
 
-  void connect() {
+  Future<void> connect() async {
     if (_channel != null) return;
     try {
-      _channel = WebSocketChannel.connect(Uri.parse(AppConfig.wsUrl));
-      _sub = _channel!.stream.listen(
+      final channel = WebSocketChannel.connect(Uri.parse(AppConfig.wsUrl));
+      _channel = channel;
+      await channel.ready;
+      _sub = channel.stream.listen(
         (raw) {
           try {
             final msg = jsonDecode(raw.toString()) as Map<String, dynamic>;
@@ -133,8 +135,11 @@ class LiveSocketController {
         },
         onError: (_) => disconnect(),
         onDone: () => disconnect(),
+        cancelOnError: true,
       );
-    } catch (_) {}
+    } catch (_) {
+      disconnect();
+    }
   }
 
   void disconnect() {

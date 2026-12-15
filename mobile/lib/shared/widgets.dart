@@ -188,7 +188,7 @@ class SyntheticNoticeBar extends StatelessWidget {
           SizedBox(width: 8),
           Expanded(
             child: Text(
-              'Synthetic UPI Research Environment · Predictions assist review and do not prove fraud.',
+              'Simulated UPI Dataset · Risk scores support investigator review.',
               style: TextStyle(fontSize: 11.5, color: AppColors.textSecondary),
             ),
           ),

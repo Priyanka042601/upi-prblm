@@ -139,7 +139,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(LoginScreen), findsOneWidget);
-    expect(find.text('MuleShield'), findsOneWidget);
+    expect(find.text('Smurfer'), findsOneWidget);
     expect(find.text('Sign In'), findsOneWidget);
 
     await tester.tap(find.text('Sign In'));
@@ -175,7 +175,7 @@ void main() {
           apiClientProvider.overrideWithValue(fakeApi),
         ],
         child: MaterialApp(
-          theme: AppTheme.darkBlueTheme,
+          theme: AppTheme.monochromeTheme,
           home: const DashboardScreen(),
         ),
       ),
@@ -190,7 +190,7 @@ void main() {
   testWidgets('RiskBadge displays category and score', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
-        theme: AppTheme.darkBlueTheme,
+        theme: AppTheme.monochromeTheme,
         home: const Scaffold(
           body: Center(child: RiskBadge(category: 'Critical', score: 94)),
         ),
