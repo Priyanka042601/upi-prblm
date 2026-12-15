@@ -1,0 +1,101 @@
+{
+  "model_version": "muleshield-graphsage-v1.0",
+  "dataset_summary": {
+    "total_accounts": 600,
+    "total_transactions": 5494,
+    "train_accounts": 360,
+    "val_accounts": 120,
+    "test_accounts": 120,
+    "mule_rate": 0.11,
+    "seed": 42,
+    "is_synthetic_data": true
+  },
+  "feature_columns": [
+    "incoming_tx_count",
+    "outgoing_tx_count",
+    "total_incoming_amount",
+    "total_outgoing_amount",
+    "avg_tx_amount",
+    "tx_frequency_per_day",
+    "unique_counterparties",
+    "in_degree",
+    "out_degree",
+    "in_out_amount_ratio",
+    "passthrough_ratio",
+    "avg_forwarding_delay_sec",
+    "rapid_forward_fraction",
+    "night_tx_fraction",
+    "tx_hour_std",
+    "account_age_days"
+  ],
+  "models": {
+    "logistic_regression": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "false_positive_rate": 0.0,
+      "pr_auc": 1.0,
+      "roc_auc": 1.0,
+      "confusion_matrix": {
+        "tn": 107,
+        "fp": 0,
+        "fn": 0,
+        "tp": 13
+      },
+      "threshold": 0.5,
+      "support_positive": 13,
+      "support_negative": 107
+    },
+    "xgboost": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "false_positive_rate": 0.0,
+      "pr_auc": 1.0,
+      "roc_auc": 1.0,
+      "confusion_matrix": {
+        "tn": 107,
+        "fp": 0,
+        "fn": 0,
+        "tp": 13
+      },
+      "threshold": 0.5,
+      "support_positive": 13,
+      "support_negative": 107
+    },
+    "graphsage": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "false_positive_rate": 0.0,
+      "pr_auc": 1.0,
+      "roc_auc": 1.0,
+      "confusion_matrix": {
+        "tn": 107,
+        "fp": 0,
+        "fn": 0,
+        "tp": 13
+      },
+      "threshold": 0.5,
+      "support_positive": 13,
+      "support_negative": 107
+    },
+    "gat": {
+      "precision": 0.6667,
+      "recall": 0.9231,
+      "f1_score": 0.7742,
+      "false_positive_rate": 0.0561,
+      "pr_auc": 0.7618,
+      "roc_auc": 0.9446,
+      "confusion_matrix": {
+        "tn": 101,
+        "fp": 6,
+        "fn": 1,
+        "tp": 12
+      },
+      "threshold": 0.5,
+      "support_positive": 13,
+      "support_negative": 107
+    }
+  }
+}

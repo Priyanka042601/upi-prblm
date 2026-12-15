@@ -1,0 +1,40 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: muleshield_postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-muleshield}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-muleshield_dev_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-muleshield_db}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-muleshield} -d ${POSTGRES_DB:-muleshield_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: muleshield_backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-muleshield}:${POSTGRES_PASSWORD:-muleshield_dev_pass}@postgres:5432/${POSTGRES_DB:-muleshield_db}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-change-this-to-a-strong-random-secret-key}
+      APP_ENV: production
+      MODEL_ARTIFACTS_DIR: /app/artifacts/models
+      DATA_EXPORT_DIR: /app/artifacts/data
+      FCM_ENABLED: ${FCM_ENABLED:-false}
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./artifacts:/app/artifacts
+
+volumes:
+  pgdata:
